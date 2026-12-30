@@ -1,0 +1,47 @@
+# OS and editors
+.DS_Store
+.idea/
+.vscode/*
+!.vscode/extensions.json
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# Environment files
+.env
+*.local
+
+# Backend (Python / FastAPI)
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+/backend/.venv/
+/backend/.pytest_cache/
+*.db
+*.db-shm
+*.db-wal
+
+# Frontend (React / Vite)
+/frontend/node_modules/
+/frontend/dist/
+/frontend/dist-ssr/
+*.tsbuildinfo
+
+# Logs
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+# Thesis notebook data and generated artifacts (PII protection)
+/notebook/*.csv
+/notebook/*.xlsx
+.ipynb_checkpoints/
+*.ipynb_checkpoints/
+/notebook/outputs/
