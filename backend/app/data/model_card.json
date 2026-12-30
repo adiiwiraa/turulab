@@ -1,0 +1,536 @@
+{
+  "model_name": "Random Forest Classifier (PSQI Sleep Quality)",
+  "version": "1.0.0-thesis",
+  "algorithm": "sklearn.ensemble.RandomForestClassifier",
+  "task": "Binary Classification (Baik vs Buruk)",
+  "clinical_ground_truth": "Global PSQI Score > 5 indicates Poor ('Buruk') sleep quality (Buysse et al., 1989).",
+  "dataset": {
+    "source": "FIK UPNVJ Student Sleep Quality Survey (Undergraduate Thesis)",
+    "total_samples": 101,
+    "features_count": 7,
+    "class_distribution": {
+      "Buruk": 71,
+      "Baik": 30
+    },
+    "program_distribution": {
+      "S1 Sistem Informasi": 58,
+      "S1 Informatika": 25,
+      "D3 Sistem Informasi": 13,
+      "S1 Sains Data": 5
+    },
+    "angkatan_distribution": {
+      "2021": 27,
+      "2022": 6,
+      "2023": 31,
+      "2024": 37
+    },
+    "gender_distribution": {
+      "Perempuan": 51,
+      "Laki-laki": 50
+    }
+  },
+  "validation": {
+    "method": "Stratified train/test split with GridSearchCV (5-fold CV)",
+    "random_state": 42,
+    "param_grid": {
+      "n_estimators": [
+        100,
+        200
+      ],
+      "max_depth": [
+        3,
+        5,
+        7
+      ],
+      "min_samples_split": [
+        10,
+        20,
+        30
+      ],
+      "min_samples_leaf": [
+        5,
+        10,
+        15
+      ]
+    },
+    "selected_split": "70:30",
+    "selected_stage": "tuned",
+    "selected_params": {
+      "max_depth": 3,
+      "min_samples_leaf": 5,
+      "min_samples_split": 10,
+      "n_estimators": 100
+    },
+    "test_accuracy": 0.9677,
+    "train_accuracy": 0.9143,
+    "train_test_gap": -0.0534
+  },
+  "scenarios": [
+    {
+      "split": "60:40",
+      "stage": "default",
+      "train_samples": 60,
+      "test_samples": 41,
+      "accuracy": 0.8537,
+      "precision_weighted": 0.8502,
+      "recall_weighted": 0.8537,
+      "f1_weighted": 0.8494,
+      "per_class": {
+        "Baik": {
+          "precision": 0.8,
+          "recall": 0.6667,
+          "f1_score": 0.7273,
+          "support": 12
+        },
+        "Buruk": {
+          "precision": 0.871,
+          "recall": 0.931,
+          "f1_score": 0.9,
+          "support": 29
+        }
+      },
+      "confusion_matrix": {
+        "labels": [
+          "Baik",
+          "Buruk"
+        ],
+        "matrix": [
+          [
+            8,
+            4
+          ],
+          [
+            2,
+            27
+          ]
+        ]
+      },
+      "best_params": null
+    },
+    {
+      "split": "60:40",
+      "stage": "tuned",
+      "train_samples": 60,
+      "test_samples": 41,
+      "accuracy": 0.9024,
+      "precision_weighted": 0.9023,
+      "recall_weighted": 0.9024,
+      "f1_weighted": 0.8996,
+      "per_class": {
+        "Baik": {
+          "precision": 0.9,
+          "recall": 0.75,
+          "f1_score": 0.8182,
+          "support": 12
+        },
+        "Buruk": {
+          "precision": 0.9032,
+          "recall": 0.9655,
+          "f1_score": 0.9333,
+          "support": 29
+        }
+      },
+      "confusion_matrix": {
+        "labels": [
+          "Baik",
+          "Buruk"
+        ],
+        "matrix": [
+          [
+            9,
+            3
+          ],
+          [
+            1,
+            28
+          ]
+        ]
+      },
+      "best_params": {
+        "max_depth": 3,
+        "min_samples_leaf": 5,
+        "min_samples_split": 10,
+        "n_estimators": 200
+      }
+    },
+    {
+      "split": "70:30",
+      "stage": "default",
+      "train_samples": 70,
+      "test_samples": 31,
+      "accuracy": 0.9355,
+      "precision_weighted": 0.9355,
+      "recall_weighted": 0.9355,
+      "f1_weighted": 0.9355,
+      "per_class": {
+        "Baik": {
+          "precision": 0.8889,
+          "recall": 0.8889,
+          "f1_score": 0.8889,
+          "support": 9
+        },
+        "Buruk": {
+          "precision": 0.9545,
+          "recall": 0.9545,
+          "f1_score": 0.9545,
+          "support": 22
+        }
+      },
+      "confusion_matrix": {
+        "labels": [
+          "Baik",
+          "Buruk"
+        ],
+        "matrix": [
+          [
+            8,
+            1
+          ],
+          [
+            1,
+            21
+          ]
+        ]
+      },
+      "best_params": null
+    },
+    {
+      "split": "70:30",
+      "stage": "tuned",
+      "train_samples": 70,
+      "test_samples": 31,
+      "accuracy": 0.9677,
+      "precision_weighted": 0.9691,
+      "recall_weighted": 0.9677,
+      "f1_weighted": 0.9672,
+      "per_class": {
+        "Baik": {
+          "precision": 1.0,
+          "recall": 0.8889,
+          "f1_score": 0.9412,
+          "support": 9
+        },
+        "Buruk": {
+          "precision": 0.9565,
+          "recall": 1.0,
+          "f1_score": 0.9778,
+          "support": 22
+        }
+      },
+      "confusion_matrix": {
+        "labels": [
+          "Baik",
+          "Buruk"
+        ],
+        "matrix": [
+          [
+            8,
+            1
+          ],
+          [
+            0,
+            22
+          ]
+        ]
+      },
+      "best_params": {
+        "max_depth": 3,
+        "min_samples_leaf": 5,
+        "min_samples_split": 10,
+        "n_estimators": 100
+      }
+    },
+    {
+      "split": "80:20",
+      "stage": "default",
+      "train_samples": 80,
+      "test_samples": 21,
+      "accuracy": 0.9524,
+      "precision_weighted": 0.9592,
+      "recall_weighted": 0.9524,
+      "f1_weighted": 0.9534,
+      "per_class": {
+        "Baik": {
+          "precision": 0.8571,
+          "recall": 1.0,
+          "f1_score": 0.9231,
+          "support": 6
+        },
+        "Buruk": {
+          "precision": 1.0,
+          "recall": 0.9333,
+          "f1_score": 0.9655,
+          "support": 15
+        }
+      },
+      "confusion_matrix": {
+        "labels": [
+          "Baik",
+          "Buruk"
+        ],
+        "matrix": [
+          [
+            6,
+            0
+          ],
+          [
+            1,
+            14
+          ]
+        ]
+      },
+      "best_params": null
+    },
+    {
+      "split": "80:20",
+      "stage": "tuned",
+      "train_samples": 80,
+      "test_samples": 21,
+      "accuracy": 0.9524,
+      "precision_weighted": 0.9554,
+      "recall_weighted": 0.9524,
+      "f1_weighted": 0.951,
+      "per_class": {
+        "Baik": {
+          "precision": 1.0,
+          "recall": 0.8333,
+          "f1_score": 0.9091,
+          "support": 6
+        },
+        "Buruk": {
+          "precision": 0.9375,
+          "recall": 1.0,
+          "f1_score": 0.9677,
+          "support": 15
+        }
+      },
+      "confusion_matrix": {
+        "labels": [
+          "Baik",
+          "Buruk"
+        ],
+        "matrix": [
+          [
+            5,
+            1
+          ],
+          [
+            0,
+            15
+          ]
+        ]
+      },
+      "best_params": {
+        "max_depth": 3,
+        "min_samples_leaf": 5,
+        "min_samples_split": 10,
+        "n_estimators": 100
+      }
+    }
+  ],
+  "feature_importances": [
+    {
+      "component": "C1",
+      "feature_name": "C1_Subj_Sleep_Quality",
+      "importance": 0.3363
+    },
+    {
+      "component": "C3",
+      "feature_name": "C3_Sleep_Duration",
+      "importance": 0.2562
+    },
+    {
+      "component": "C2",
+      "feature_name": "C2_Sleep_Latency",
+      "importance": 0.156
+    },
+    {
+      "component": "C7",
+      "feature_name": "C7_Day_Dysfunction",
+      "importance": 0.149
+    },
+    {
+      "component": "C4",
+      "feature_name": "C4_Sleep_Efficiency",
+      "importance": 0.0461
+    },
+    {
+      "component": "C5",
+      "feature_name": "C5_Sleep_Disturbance",
+      "importance": 0.0308
+    },
+    {
+      "component": "C6",
+      "feature_name": "C6_Meds_Use",
+      "importance": 0.0256
+    }
+  ],
+  "cohort_stats": {
+    "global_psqi": {
+      "min": 3.0,
+      "p25": 5.0,
+      "median": 7.0,
+      "p75": 9.0,
+      "max": 16.0,
+      "mean": 7.51
+    },
+    "component_stats": [
+      {
+        "component": "C1",
+        "feature_name": "C1_Subj_Sleep_Quality",
+        "mean": 1.604,
+        "std": 0.7626,
+        "mean_good": 0.9667,
+        "mean_poor": 1.8732
+      },
+      {
+        "component": "C2",
+        "feature_name": "C2_Sleep_Latency",
+        "mean": 1.5149,
+        "std": 0.8199,
+        "mean_good": 1.0667,
+        "mean_poor": 1.7042
+      },
+      {
+        "component": "C3",
+        "feature_name": "C3_Sleep_Duration",
+        "mean": 1.0891,
+        "std": 1.0686,
+        "mean_good": 0.3333,
+        "mean_poor": 1.4085
+      },
+      {
+        "component": "C4",
+        "feature_name": "C4_Sleep_Efficiency",
+        "mean": 0.4851,
+        "std": 0.934,
+        "mean_good": 0.1,
+        "mean_poor": 0.6479
+      },
+      {
+        "component": "C5",
+        "feature_name": "C5_Sleep_Disturbance",
+        "mean": 1.2673,
+        "std": 0.5271,
+        "mean_good": 1.1333,
+        "mean_poor": 1.3239
+      },
+      {
+        "component": "C6",
+        "feature_name": "C6_Meds_Use",
+        "mean": 0.2475,
+        "std": 0.6067,
+        "mean_good": 0.0,
+        "mean_poor": 0.3521
+      },
+      {
+        "component": "C7",
+        "feature_name": "C7_Day_Dysfunction",
+        "mean": 1.3069,
+        "std": 0.7175,
+        "mean_good": 0.8667,
+        "mean_poor": 1.493
+      }
+    ]
+  },
+  "correlation_matrix": {
+    "labels": [
+      "C1",
+      "C2",
+      "C3",
+      "C4",
+      "C5",
+      "C6",
+      "C7",
+      "Global"
+    ],
+    "values": [
+      [
+        1.0,
+        0.1534,
+        0.3505,
+        0.0478,
+        0.0421,
+        0.0843,
+        0.1513,
+        0.5336
+      ],
+      [
+        0.1534,
+        1.0,
+        0.1069,
+        -0.0813,
+        0.118,
+        0.3242,
+        0.0687,
+        0.4598
+      ],
+      [
+        0.3505,
+        0.1069,
+        1.0,
+        0.2168,
+        -0.1137,
+        0.0736,
+        0.1596,
+        0.618
+      ],
+      [
+        0.0478,
+        -0.0813,
+        0.2168,
+        1.0,
+        0.2824,
+        0.2271,
+        0.0591,
+        0.5246
+      ],
+      [
+        0.0421,
+        0.118,
+        -0.1137,
+        0.2824,
+        1.0,
+        0.3539,
+        0.0188,
+        0.3677
+      ],
+      [
+        0.0843,
+        0.3242,
+        0.0736,
+        0.2271,
+        0.3539,
+        1.0,
+        0.2142,
+        0.5617
+      ],
+      [
+        0.1513,
+        0.0687,
+        0.1596,
+        0.0591,
+        0.0188,
+        0.2142,
+        1.0,
+        0.4495
+      ],
+      [
+        0.5336,
+        0.4598,
+        0.618,
+        0.5246,
+        0.3677,
+        0.5617,
+        0.4495,
+        1.0
+      ]
+    ]
+  },
+  "limitations": [
+    "The dataset contains 101 respondents from a single faculty (FIK UPNVJ), so test accuracy on a 31-sample holdout can fluctuate by ~3.2% per single misclassification.",
+    "The target label ('Baik' vs 'Buruk') is derived deterministically from Global PSQI Score > 5. The Random Forest classifier learns this boundary and provides component-level importance and probabilistic confidence rather than replacing clinical scoring.",
+    "Class distribution is imbalanced (71 Poor vs 30 Good), which raises the baseline probability of the Poor class.",
+    "Train accuracy (0.9143) is lower than test accuracy (0.9677) on the 70:30 tuned split, which is expected statistical variance on a small holdout set combined with regularization (max_depth=3, min_samples_leaf=5)."
+  ]
+}
