@@ -1,0 +1,173 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --bg-canvas: #f7f6f2;
+  --bg-surface: #ffffff;
+  --bg-subtle: #efede7;
+  --text-primary: #151922;
+  --text-muted: #525b6b;
+  --accent: #1d4ed8;
+  --accent-foreground: #ffffff;
+  --border-hairline: #e2dfd7;
+  --border-control: #878d99;
+  --destructive: #b91c1c;
+  --destructive-foreground: #ffffff;
+  --status-good-bg: #dcfce7;
+  --status-good-text: #14532d;
+  --status-poor-bg: #fee2e2;
+  --status-poor-text: #7f1d1d;
+  --warm: #b45309;
+  --warm-bg: #fef3c7;
+  --warm-text: #92400e;
+  --teal: #0f766e;
+  --twilight-bg: #0f1a2e;
+  --twilight-surface: #172540;
+  --twilight-border: #263859;
+  --twilight-text: #f8fafc;
+  --twilight-muted: #cbd5e1;
+  --twilight-amber: #fbbf24;
+  --chart-good: #0f766e;
+  --chart-warn: #d97706;
+  --chart-poor: #b91c1c;
+  --chart-neutral: #525b6b;
+  --chart-grid: #e2dfd7;
+}
+
+.dark {
+  --bg-canvas: #000000;
+  --bg-surface: #0a0a0d;
+  --bg-subtle: #141418;
+  --text-primary: #ffffff;
+  --text-muted: #a1a1aa;
+  --accent: #5e94f5;
+  --accent-foreground: #000000;
+  --border-hairline: #1e1e24;
+  --border-control: #63636e;
+  --destructive: #c53030;
+  --destructive-foreground: #ffffff;
+  --status-good-bg: #071a14;
+  --status-good-text: #63c7a6;
+  --status-poor-bg: #1f0a0c;
+  --status-poor-text: #e28b8b;
+  --warm: #d49b38;
+  --warm-bg: #1c1407;
+  --warm-text: #e2b35a;
+  --teal: #34a89a;
+  --twilight-bg: #050507;
+  --twilight-surface: #121216;
+  --twilight-border: #24242b;
+  --twilight-text: #ffffff;
+  --twilight-muted: #a1a1aa;
+  --twilight-amber: #d49b38;
+  --chart-good: #34a89a;
+  --chart-warn: #d49b38;
+  --chart-poor: #d96b6b;
+  --chart-neutral: #a1a1aa;
+  --chart-grid: #1e1e24;
+}
+
+@theme inline {
+  --font-sans: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-canvas: var(--bg-canvas);
+  --color-surface: var(--bg-surface);
+  --color-subtle: var(--bg-subtle);
+  --color-ink: var(--text-primary);
+  --color-muted: var(--text-muted);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-hairline: var(--border-hairline);
+  --color-control: var(--border-control);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-good-bg: var(--status-good-bg);
+  --color-good-text: var(--status-good-text);
+  --color-poor-bg: var(--status-poor-bg);
+  --color-poor-text: var(--status-poor-text);
+  --color-warm: var(--warm);
+  --color-warm-bg: var(--warm-bg);
+  --color-warm-text: var(--warm-text);
+  --color-teal: var(--teal);
+  --color-twilight: var(--twilight-bg);
+  --color-twilight-surface: var(--twilight-surface);
+  --color-twilight-border: var(--twilight-border);
+  --color-twilight-text: var(--twilight-text);
+  --color-twilight-muted: var(--twilight-muted);
+  --color-twilight-amber: var(--twilight-amber);
+}
+
+@layer base {
+  html {
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+    font-family: var(--font-sans);
+  }
+
+  button:not(:disabled),
+  a[href],
+  select:not(:disabled),
+  summary,
+  label[for],
+  input[type="checkbox"]:not(:disabled),
+  input[type="radio"]:not(:disabled),
+  [role="button"],
+  [role="tab"],
+  [role="switch"] {
+    cursor: pointer;
+  }
+
+  button:disabled,
+  select:disabled,
+  input:disabled,
+  textarea:disabled,
+  [aria-disabled="true"] {
+    cursor: not-allowed;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+
+  input,
+  select,
+  textarea {
+    font-size: 16px;
+  }
+
+  @media (min-width: 640px) {
+    input,
+    select,
+    textarea {
+      font-size: 0.875rem;
+    }
+  }
+}
+
+.font-data {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
