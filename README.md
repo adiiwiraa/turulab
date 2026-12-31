@@ -2,7 +2,7 @@
 
 TuruLab is a web-based sleep quality decision support application built around the Pittsburgh Sleep Quality Index (PSQI) and a Random Forest classifier trained for an undergraduate thesis at Universitas Pembangunan Nasional Veteran Jakarta:
 
-> *Penerapan Algoritma Random Forest dalam Sistem Pendukung Keputusan untuk Peningkatan Kualitas Tidur Berbasis Web (Studi Kasus: Mahasiswa FIK UPNVJ)*
+> [*Penerapan Algoritma Random Forest pada Sistem Pendukung Keputusan untuk Peningkatan Kualitas Tidur Berbasis Web (Studi Kasus: Mahasiswa FIK UPNVJ)*](http://repository.upnvj.ac.id/41573/)
 
 The application serves two audiences inside one interface:
 - Students get plain-language sleep scores, priority factors, and citation-backed recommendations by default.

@@ -1,7 +1,7 @@
 # TuruLab Design & Copy Specification
 
 Status: Active design and copy direction for TuruLab.
-Target thesis context: *Penerapan Algoritma Random Forest dalam Sistem Pendukung Keputusan untuk Peningkatan Kualitas Tidur Berbasis Web (Studi Kasus: Mahasiswa FIK UPNVJ)*.
+Target thesis context: [*Penerapan Algoritma Random Forest pada Sistem Pendukung Keputusan untuk Peningkatan Kualitas Tidur Berbasis Web (Studi Kasus: Mahasiswa FIK UPNVJ)*](http://repository.upnvj.ac.id/41573/).
 
 ---
 

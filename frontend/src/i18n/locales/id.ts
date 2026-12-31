@@ -63,6 +63,7 @@ export const id = {
       "Studi kasus skripsi: sistem pendukung keputusan berbasis Random Forest untuk evaluasi kualitas tidur mahasiswa FIK UPNVJ.",
     clinicalRef: "Instrumen klinis: Pittsburgh Sleep Quality Index (Buysse et al., 1989).",
     linksTitle: "Tautan",
+    thesisRepoLink: "Repositori Skripsi UPNVJ",
   },
   components: {
     C1: { name: "Kualitas Tidur Subjektif", short: "C1 Subjektif" },

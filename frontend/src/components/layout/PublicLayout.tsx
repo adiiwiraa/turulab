@@ -214,6 +214,14 @@ export function PublicLayout() {
               <Link to="/login" className="text-muted hover:text-ink">
                 {t("nav.login")}
               </Link>
+              <a
+                href="http://repository.upnvj.ac.id/41573/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-muted underline underline-offset-4 hover:text-ink"
+              >
+                {t("footer.thesisRepoLink")}
+              </a>
             </nav>
           </div>
         </div>

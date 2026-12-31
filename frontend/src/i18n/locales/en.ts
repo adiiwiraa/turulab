@@ -63,6 +63,7 @@ export const en = {
       "Undergraduate thesis case study: Random Forest decision support system for sleep quality evaluation among FIK UPNVJ students.",
     clinicalRef: "Clinical instrument: Pittsburgh Sleep Quality Index (Buysse et al., 1989).",
     linksTitle: "Resources",
+    thesisRepoLink: "UPNVJ Thesis Repository",
   },
   components: {
     C1: { name: "Subjective Sleep Quality", short: "C1 Subjective" },
